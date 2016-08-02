@@ -76,7 +76,7 @@ The system is composed of numerous classes used almost exclusively for
 training along with an interface to the R front-end.  This entry point
 is appropriately named `gbmentry.cpp` and contains 3 functions: `gbm`,
 `gbm_pred` and `gbm_plot`. These functions perform the training,
-prediction and marginal effects calculations described in Section 2.1
+prediction and marginal effects calculations described in the previous Section
 respectively.  The functionality and dynamic behaviour of these
 methods will now be described.
 
@@ -314,10 +314,10 @@ the Cox PH object.  This design is shown in Figure 9.
 ![The Cox Partial Hazards distribution employs a state design pattern to accommodate the dependency of its implementation on the response matrix.](design/CoxStateDiagram.png)
 **Figure 9.** The Cox Partial Hazards distribution employs a state design pattern to accommodate the dependency of its implementation on the response matrix.
 
-## 2.3.4 - Trees and Nodes
+## Trees and Nodes
 
 The final component of the gbm engine to consider is the tree class
-defined in `tree.h`. As described in Section 2.1 the tree class
+defined in `tree.h`. As described in "Training a GBM model" subsection the tree class
 contains: a rootnode, of class `CNode`, a vector of pointers to
 terminal nodes, a vector assigning data to those terminal nodes, a
 node search object (see `node_searcher.h`) and various data describing
