@@ -381,6 +381,8 @@ training a gbm.
 ![Sequence diagram for training a single tree when fitting a gradient boosted model.](design/SystemSequenceDiagram.png)
 **Figure 13.** Sequence diagram for training a single tree when fitting a gradient boosted model.
 
+
+
 ## Deployment
 
 To use the GBM package it is necessary to install a version of R on
