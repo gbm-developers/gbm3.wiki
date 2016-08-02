@@ -465,11 +465,11 @@ This class is also a simple container class defined in `variable-properties.r` t
 ### 2.3.5 GBMFit Class
 The `GBMFit` class contains the output from the call to the `gbm` fitting functionality in C++ back-end, along with associated training parameters, variable containers and distribution classes used in the model fitting process.  It also contains details of the user call, cross validation details (such as the number of folds used) and the parallelization parameters used in its construction.  The output of a call to `gbmt_fit` this object is primarily used in further calculations by the user. The user may evaluate the models performance via `gbm_perf` as well as make predictions on new predictor data through its `predict` method. Additional boosted iterations may be added to the model through the `gbm_more` method and the marginal influences of the various predictors can be calculated by passing the object to `gbmt_plot`. Finally, it has an `interact` method that calculates the relevance of interactions between predictors in the fit as well as `print` and `summary` methods to display the model object. Outside of these cases, the object can be unpacked and its constituent data objects used in other functions within the system, i . e. the `loss` method is associated with the fit's `GBMDist` object and the model predictions.
 
-# Parellelization of algorithm
+## Parellelization of algorithm
 When fitting a model it should be noted that `gbmt` and `gbmt_fit` provide an API for the parallelization of the underlying
 tree boosting code.  This parallelization is achieved using OpenMP and can be activated by passing a `gbmParallel` object, defined in `gbm-parallel.r`, to the `par_details` argument in `gbmt` and `gbmt_fit`. More specifically, this object stores data in appropriately named fields that set the number of thread to be used and the size of "chunks" to be used in array scans by the back-end during fitting. It should be noted that some experimentation as to the optimal configuration for a given set-up may be required.
 
-## Deployment
+# Deployment
 
 To use the GBM package it is necessary to install a version of R on
 your system, preferably 3.2 or higher.  With R installed, the GBM
