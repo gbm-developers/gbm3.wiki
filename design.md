@@ -500,7 +500,7 @@ package may be installed by opening up a R terminal and using the
 
 # Testing
 
-The system is subject to two types of testing: black-box system and
+The system is subject to two types of testing: black-box system/
 acceptance tests and unit testing.  These tests are designed to run
 with the `testthat` package and ship with the GBM package in `/tests/`
 folder. The package can be checked using ` R CMD check <built
