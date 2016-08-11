@@ -509,30 +509,30 @@ report any warnings or errors.
 
 ## Current Coverage
 
-Currently the system has a series of black box system tests which
-check that the package is operating as expected using what can be
-considered 'sanity test cases' as well testing for errors.  These
-tests focus primarily on the Gaussian, Bernoulli and CoxPH
-distributions at this time.  Some tests, such as the checking the
-effects of the offset, touch all distributions implemented in the
-system.  Using the `covr` package, the travis CI server automatically
+The package has a series of unit and black box system tests which 
+check that the package is operating as expected.  The R layer of the
+package has tests for nearly every piece of functionality checking their
+response to undesired inputs as well as their outputs for correct inputs.  
+These tests ensure that all of the "work" and functionality provided by the 
+R layer is behaving as expected for all of the distributions available in the 
+package. On the other hand, the black box system tests check overall behaviour of the package under
+using a variety of 'sanity test cases'.  These tests primarily focus on the
+Gaussian, Bernoulli and CoxPH distributions but additional tests, such as checking the effects
+of the offset parameter touch all distributions implemented in the
+package.  Using the `covr` package, the travis CI server automatically
 collects code coverage data and sends it to `coveralls.io`.  As of
-09/08/2016 this coverage is at 47.13%, with a coverage of the R layer
-at 50.51% and coverage of the system at 44.65%.
+11/08/2016 this coverage is at 91.57%, with high coverage levels for both the R
+and C++ layers.  This coverage statistic was taken directly from the Travis-CI build
+and may not have transferred correctly to the badge on the repository's main page.
 
-This coverage tool is not perfect and tends to underestimate the code 
-coverage.  When working on the underlying C++ it tends to miss header files
-and inlined code which are exercised.  The coverage calculation 
-also states that many R files have no tests associated with them
-despite this patently not being the case, e. g. gbm_more.  A rough manual calculation
-of the system coverage puts the value closer to 90%.  It should be noted that despite this,
-the tests do miss some node functionality such as `PrintSubTree` and
-`GetVarRelativeInfluence` and does not touch many unhappy 
-paths/error throwing paths in the underlying C++.  
-That being said, even with only
-the higher level black-box testing in place most of the important
-paths within the system are exercised. 
+It should be noted that this coverage tool is not perfect and tends to **underestimate** the code 
+coverage.  In particular, when working on the underlying C++ layer, it tends to miss header files
+and inlined code which are exercised. The tests do miss some node functionality such as `PrintSubTree` and
+`GetVarRelativeInfluence` and does not touch many unhappy/error throwing paths 
+in the underlying C++.  That being said, even without direct tests on the underlying C++,
+most of the critical paths are exercised with the tests provided.
 
-Finally, the system itself can now be tested using R's `testthat`
+Finally, the C++ layer itself can now be tested using R's `testthat`
 package thanks to a recent update.  These unit tests have yet to be
-written.
+written due to high coverage obtained indirectly through R API calls, but they would provide
+further re-assurance that each component in the C++ layer is behaving as expected.
