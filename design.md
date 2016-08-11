@@ -516,7 +516,7 @@ functionality's response to undesired inputs as well as its outputs
 when correct inputs are provided. This ensures that all of the "work" and functionality provided by the 
 R layer, for every distribution available, is behaving as expected. On the other hand, the black box system tests check the overall behaviour of the package under using a variety of 'sanity test cases'. These tests primarily focus on the
 `Gaussian`, `Bernoulli` and `CoxPH` distributions but additional tests, such as checking the effects
-of the offset parameter touch all distributions implemented in the
+of the offset parameter, touch all distributions implemented in the
 package.  Using the `covr` package, the travis CI server automatically
 collects code coverage data and sends it to `coveralls.io`.  As of
 11/08/2016 this coverage is at 91.57%, with high coverage levels for both the R
@@ -526,11 +526,11 @@ and may not have transferred correctly to the badge on the repository's main pag
 It should be noted that this coverage tool is not perfect and tends to **underestimate** the code 
 coverage.  In particular, when working on the underlying C++ layer, it tends to miss header files
 and inlined code which are exercised. The tests do miss some node functionality such as `PrintSubTree` and
-`GetVarRelativeInfluence` and does not touch many unhappy/error throwing paths 
+`GetVarRelativeInfluence` and they do not touch many unhappy/error throwing paths 
 in the underlying C++.  That being said, even without direct tests on the underlying C++,
 most of the critical paths are exercised with the tests provided.
 
 Finally, the C++ layer itself can now be tested using R's `testthat`
 package thanks to a recent update.  These unit tests have yet to be
-written due to high coverage obtained indirectly through R API calls, but they would provide
+written due to high coverage obtained through appropriate R API calls but they would provide
 further re-assurance that each component in the C++ layer is behaving as expected.
