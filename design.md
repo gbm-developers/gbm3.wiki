@@ -517,20 +517,21 @@ distributions at this time.  Some tests, such as the checking the
 effects of the offset, touch all distributions implemented in the
 system.  Using the `covr` package, the travis CI server automatically
 collects code coverage data and sends it to `coveralls.io`.  As of
-03/06/2016 this coverage is at 66.07%, with a coverage of the R layer
-at 42.15% and coverage of the system at 79.28%.
+09/08/2016 this coverage is at 47.13%, with a coverage of the R layer
+at 50.51% and coverage of the system at 44.65%.
 
-This coverage tool is not perfect and when measuring exercisation of
-inlined code it is likely to say that the inlined functionality has
-been missed when in fact it has been exercised.  Beyond this the tests
-do not exercise the counting Cox PH functionality, misses node
-functionality such as `PrintSubTree` and `GetVarRelativeInfluence`,
-does not touch many unhappy paths/error throwing paths and completely
-misses the `gbm_plot` functionality.  That being said, even with only
+This coverage tool is not perfect and tends to underestimate the code 
+coverage.  When working on the underlying C++ it tends to miss header files
+and inlined code which are exercised.  The coverage calculation 
+also states that many R files have no tests associated with them
+despite this patently not being the case, e. g. gbm_more.  A rough manual calculation
+of the system coverage puts the value closer to 90%.  It should be noted that despite this,
+the tests do miss some node functionality such as `PrintSubTree` and
+`GetVarRelativeInfluence` and does not touch many unhappy 
+paths/error throwing paths in the underlying C++.  
+That being said, even with only
 the higher level black-box testing in place most of the important
-paths within the system are exercised. By contrast the R layer has a
-few well tested pieces of functionality, such as `gbm.fit.R`, but a
-large number of functions have no coverage at all.
+paths within the system are exercised. 
 
 Finally, the system itself can now be tested using R's `testthat`
 package thanks to a recent update.  These unit tests have yet to be
