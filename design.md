@@ -111,7 +111,7 @@ With the GBM engine and the fit object initialized, the algorithm
 loops over the number of trees to fit and performs the following
 actions:
 
-1. Create a tree object using .
+1. Create a tree object.
 2. Bag the data to use for fitting the tree.
 3. Calculate the residuals using the current estimate, bagged data and distribution object.
 4. Fit the tree to the calculated residuals - this is done by generating all possible splits for a subset of variables and choosing the split to minimize the variance of the residuals within nodes. The best splits for each node are cached so if a node is not split on this round, no future splitting of that node is evaluated.
