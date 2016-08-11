@@ -511,11 +511,10 @@ report any warnings or errors.
 
 The package has a series of unit and black box system tests which 
 check that the package is operating as expected.  The R layer of the
-package has tests for nearly every piece of functionality checking their
-response to undesired inputs as well as their outputs for correct inputs.  
+package has tests for nearly every piece of functionality.  These tests check: the piece of
+functionality's response to undesired inputs as well as its outputs when correct inputs are provided.  
 These tests ensure that all of the "work" and functionality provided by the 
-R layer is behaving as expected for all of the distributions available in the 
-package. On the other hand, the black box system tests check overall behaviour of the package under
+R layer, for every distribution available, is behaving as expected . On the other hand, the black box system tests check overall behaviour of the package under
 using a variety of 'sanity test cases'.  These tests primarily focus on the
 Gaussian, Bernoulli and CoxPH distributions but additional tests, such as checking the effects
 of the offset parameter touch all distributions implemented in the
